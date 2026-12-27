@@ -24,8 +24,13 @@ Keyboard source, extracted from the two firmware source archives on the share:
 - `source/myplank1/keyboards/kb/` — from `myplank.zip` (2025-10-25), matches `myplank1.json`.
 
 Each archive was a snapshot of the QMK tree with the board under `keyboards/kb`;
-only that directory is kept here. The archives differ only in
-`keyboards/kb/keymaps/default/keymap.c` (the base-layer bottom row).
+the archives themselves are kept in `archives/`:
+
+- `archives/myplank_source.zip` — 2025-08-26, matches `myplank.json`.
+- `archives/myplank.zip` — 2025-10-25, matches `myplank1.json` (and likely `myplank3.hex`).
+
+The two archives differ only in `keyboards/kb/keymaps/default/keymap.c`
+(the base-layer bottom row).
 
 ## Layout
 
