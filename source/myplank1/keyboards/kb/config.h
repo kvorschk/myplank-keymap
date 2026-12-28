@@ -3,6 +3,9 @@
 
 #include "config_common.h"
 
+/* Caterina (Arduino Leonardo) bootloader: set SRAM magic key on software reset */
+#define CATERINA_BOOTLOADER
+
 /* USB Device descriptor parameter */
 #define VENDOR_ID       0xFEED
 #define PRODUCT_ID      0x6060
