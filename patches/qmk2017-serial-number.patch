@@ -1,0 +1,44 @@
+--- /tmp/opencode/descriptor.orig.c	2026-12-29 14:39:11.681839337 -0500
++++ tmk_core/protocol/lufa/descriptor.c	2026-12-29 14:39:06.145782176 -0500
+@@ -275,7 +275,11 @@
+ 
+     .ManufacturerStrIndex   = 0x01,
+     .ProductStrIndex        = 0x02,
++#ifdef SERIAL_NUM
++    .SerialNumStrIndex      = 0x03,
++#else
+     .SerialNumStrIndex      = NO_DESCRIPTOR,
++#endif
+ 
+     .NumberOfConfigurations = FIXED_NUM_CONFIGURATIONS
+ };
+@@ -860,6 +864,16 @@
+     .UnicodeString          = LSTR(PRODUCT)
+ };
+ 
++#ifdef SERIAL_NUM
++const USB_Descriptor_String_t PROGMEM SerialString =
++{
++    /* subtract 1 for null terminator */
++    .Header                 = {.Size = USB_STRING_LEN(sizeof(STR(SERIAL_NUM))-1), .Type = DTYPE_String},
++
++    .UnicodeString          = LSTR(SERIAL_NUM)
++};
++#endif
++
+ 
+ /** This function is called by the library when in device mode, and must be overridden (see library "USB Descriptors"
+  *  documentation) by the application code so that the address and size of a requested descriptor can be given
+@@ -902,6 +916,12 @@
+                     Address = &ProductString;
+                     Size    = pgm_read_byte(&ProductString.Header.Size);
+                     break;
++#ifdef SERIAL_NUM
++                case 0x03:
++                    Address = &SerialString;
++                    Size    = pgm_read_byte(&SerialString.Header.Size);
++                    break;
++#endif
+             }
+             break;
+         case HID_DTYPE_HID:

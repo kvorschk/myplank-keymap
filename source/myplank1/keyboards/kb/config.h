@@ -11,7 +11,8 @@
 #define PRODUCT_ID      0x6060
 #define DEVICE_VER      0x0001
 #define MANUFACTURER    qmkbuilder
-#define PRODUCT         keyboard
+#define PRODUCT         myplank3_cyberdeck
+#define SERIAL_NUM      MYPLANK3_001
 #define DESCRIPTION     Keyboard
 
 /* key matrix size */
